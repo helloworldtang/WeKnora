@@ -1,0 +1,24 @@
+name: probe-queue-max
+
+# Diagnose upstream pr-rate-limit.yml startup_failure (56/56 since 2026-12-11).
+# This file replicates its concurrency block verbatim; if this run startup-fails
+# too while probe-noqueue.yml succeeds, `queue: max` is the culprit.
+
+on:
+  push:
+    branches:
+      - ci/queue-max-probe
+
+concurrency:
+  group: probe-queue-max
+  queue: max
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

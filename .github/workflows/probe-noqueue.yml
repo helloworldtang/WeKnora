@@ -1,0 +1,23 @@
+name: probe-noqueue
+
+# Control group for probe-queue-max.yml: identical shape but WITHOUT the
+# concurrency `queue` field. If this run succeeds while probe-queue-max
+# startup-fails, the failure is caused by `queue: max`.
+
+on:
+  push:
+    branches:
+      - ci/queue-max-probe
+
+concurrency:
+  group: probe-noqueue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
